@@ -53,18 +53,20 @@ typedef enum smmGrade {
 
 
 
-//object generation
-void smmObj_genNode(char* name, smmNode_e type, int credit, int energy);
+//object generation : 보드 칸, 음식카드, 축제카드, 수강 이력을 모두 이 함수 하나로 생성
+void* smmObj_genObject(char* name, smmNode_e type, int credit, int energy, smmGrade_e grade);
 
-//member retrieving
-char* smmObj_getNodeName(int node_nr);
-smmNode_e smmObj_getNodeType(int node_nr);
-int smmObj_getNodeCredit(int node_nr);
-int smmObj_getNodeEnergy(int node_nr);
+//member retrieving : 어떤 객체(obj)의 정보를 꺼내는 함수
+char* smmObj_getNodeName(void* obj);
+smmNode_e smmObj_getNodeType(void* obj);
+int smmObj_getNodeCredit(void* obj);
+int smmObj_getNodeEnergy(void* obj);
+smmGrade_e smmObj_getNodeGrade(void* obj);
 
 //element to string
 char* smmObj_getTypeName(smmNode_e type);
 char* smmObj_getGradeName(smmGrade_e grade);
+float smmObj_getGradeScore(smmGrade_e grade);
 
 
 

@@ -12,7 +12,6 @@
 #define MAX_NODETYPE    7
 #define MAX_GRADE       9
 
-#define MAX_NODE        50
 
 
 static char smmNodeName[MAX_NODETYPE][MAX_CHARNAME] = {
@@ -39,55 +38,73 @@ static char smmGradeName[MAX_GRADE][MAX_CHARNAME] = {
 
 
 
-//1. 구조체 정의 : 보드 칸 하나의 정보 (이 파일 안에서만 사용)
+static float smmGradeScore[MAX_GRADE] = {
+    4.3, 4.0, 3.7, 3.4, 3.0, 2.7, 2.4, 2.0, 1.7
+};
+
+
+
+//1. 구조체 정의 : 보드 칸, 음식카드, 축제카드, 수강 이력을 모두 이 구조체 하나로 표현 (이 파일 안에서만 사용)
 typedef struct smmObject {
-    char name[MAX_CHARNAME];    //칸 이름
+    char name[MAX_CHARNAME];    //이름 (칸 이름 / 음식 이름 / 미션 / 강의 이름)
     smmNode_e type;             //칸 종류
     int credit;                 //학점
     int energy;                 //소요/보충 에너지
+    smmGrade_e grade;           //성적 (수강 이력일 때만 사용)
 } smmObject_t;
 
-//2. 구조체 배열로 보드 저장 (예전의 name[], type[], credit[], energy[] 배열 4개 → 구조체 배열 1개)
-static smmObject_t smm_node[MAX_NODE];
-static int smmObj_noNode = 0;
+//2. 12주차의 static 구조체 배열 → 13주차에는 malloc으로 하나씩 만들고 linked list(smm_database)에 저장
 
 
 
-//3. object generation
-void smmObj_genNode(char* name, smmNode_e type, int credit, int energy)
+//3. object generation : malloc으로 객체를 만들어서 주소(void*)를 돌려줌
+void* smmObj_genObject(char* name, smmNode_e type, int credit, int energy, smmGrade_e grade)
 {
-    if (smmObj_noNode >= MAX_NODE)      //칸이 너무 많으면 더 저장하지 않음
-        return;
+    smmObject_t* ptr = (smmObject_t*)malloc(sizeof(smmObject_t));
 
-    strcpy(smm_node[smmObj_noNode].name, name);
-    smm_node[smmObj_noNode].type = type;
-    smm_node[smmObj_noNode].credit = credit;
-    smm_node[smmObj_noNode].energy = energy;
+    if (ptr == NULL)        //메모리 할당 실패 (출력은 main.c에서만 하므로 NULL만 돌려줌)
+        return NULL;
 
-    smmObj_noNode++;
+    strcpy(ptr->name, name);
+    ptr->type = type;
+    ptr->credit = credit;
+    ptr->energy = energy;
+    ptr->grade = grade;
+
+    return (void*)ptr;
 }
 
 
 
-//member retrieving
-char* smmObj_getNodeName(int node_nr)
+//member retrieving : void*를 구조체 포인터로 바꿔서 멤버를 꺼냄
+char* smmObj_getNodeName(void* obj)
 {
-    return smm_node[node_nr].name;
+    smmObject_t* ptr = (smmObject_t*)obj;
+    return ptr->name;
 }
 
-smmNode_e smmObj_getNodeType(int node_nr)
+smmNode_e smmObj_getNodeType(void* obj)
 {
-    return smm_node[node_nr].type;
+    smmObject_t* ptr = (smmObject_t*)obj;
+    return ptr->type;
 }
 
-int smmObj_getNodeCredit(int node_nr)
+int smmObj_getNodeCredit(void* obj)
 {
-    return smm_node[node_nr].credit;
+    smmObject_t* ptr = (smmObject_t*)obj;
+    return ptr->credit;
 }
 
-int smmObj_getNodeEnergy(int node_nr)
+int smmObj_getNodeEnergy(void* obj)
 {
-    return smm_node[node_nr].energy;
+    smmObject_t* ptr = (smmObject_t*)obj;
+    return ptr->energy;
+}
+
+smmGrade_e smmObj_getNodeGrade(void* obj)
+{
+    smmObject_t* ptr = (smmObject_t*)obj;
+    return ptr->grade;
 }
 
 
@@ -101,4 +118,9 @@ char* smmObj_getTypeName(smmNode_e type)
 char* smmObj_getGradeName(smmGrade_e grade)
 {
     return smmGradeName[grade];
+}
+
+float smmObj_getGradeScore(smmGrade_e grade)
+{
+    return smmGradeScore[grade];
 }
