@@ -17,6 +17,15 @@
     foodChance,
     festival
 */
+typedef enum smmNode {
+    SMMNODE_TYPE_LECTURE = 0,
+    SMMNODE_TYPE_RESTAURANT,
+    SMMNODE_TYPE_LABORATORY,
+    SMMNODE_TYPE_HOME,
+    SMMNODE_TYPE_EXPERIMENT,
+    SMMNODE_TYPE_FOODCHANCE,
+    SMMNODE_TYPE_FESTIVAL
+} smmNode_e;
 
 
 /* grade :
@@ -30,39 +39,32 @@
     C0,
     C-
 */
+typedef enum smmGrade {
+    SMMNODE_GRADE_APLUS = 0,
+    SMMNODE_GRADE_AZERO,
+    SMMNODE_GRADE_AMINU,
+    SMMNODE_GRADE_BPLUS,
+    SMMNODE_GRADE_BZERO,
+    SMMNODE_GRADE_BMINU,
+    SMMNODE_GRADE_CPLUS,
+    SMMNODE_GRADE_CZERO,
+    SMMNODE_GRADE_CMINU
+} smmGrade_e;
 
 
 
 //object generation
-void smmObj_genNode(char* name, int type, int credit, int energy)
-
-//member retrieving
-void smmObj_genNode(char* name, int type, int credit, int energy)
-{
-    strcpy(&board_name[board_nr][0],name);
-    board_type[board_nr] = type;
-    board_credit[board_nr] = credit;
-    board_energy[board_nr] = energy;
-
-    board_nr++;
-}
-
-
+void smmObj_genNode(char* name, smmNode_e type, int credit, int energy);
 
 //member retrieving
 char* smmObj_getBoardName(int idx);
-int smmObj_getBoardType(int idx);
+smmNode_e smmObj_getBoardType(int idx);
 int smmObj_getBoardCredit(int idx);
 int smmObj_getBoardEnergy(int idx);
 
 //element to string
-char* smmObj_getNodeName(int type);
-char* smmObj_getGradeName(int grade);
-
-
-
-
-//element to string
+char* smmObj_getNodeName(smmNode_e type);
+char* smmObj_getGradeName(smmGrade_e grade);
 
 
 

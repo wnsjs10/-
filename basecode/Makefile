@@ -1,5 +1,5 @@
-TARGET = program          # .exe 없음 (Windows는 program.exe)
-SRCS = main.c
+TARGET = SMMarble
+SRCS = main.c smm_object.c smm_database.c
 OBJS = $(SRCS:.c=.o)
 CC = gcc
 CFLAGS = -g -Wall

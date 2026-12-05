@@ -14,26 +14,8 @@
 
 #define MAX_NODE        50
 
-#define SMMNODE_TYPE_LECTURE    0
-#define SMMNODE_TYPE_RESTAURANT 1
-#define SMMNODE_TYPE_LABORATORY 2
-#define SMMNODE_TYPE_HOME       3
-#define SMMNODE_TYPE_EXPERIMENT 4
-#define SMMNODE_TYPE_FOODCHANCE 5
-#define SMMNODE_TYPE_FESTIVAL   6
 
-#define SMMNODE_GRADE_APLUS    0
-#define SMMNODE_GRADE_AZERO    1
-#define SMMNODE_GRADE_AMINU    2
-#define SMMNODE_GRADE_BPLUS    3
-#define SMMNODE_GRADE_BZERO    4
-#define SMMNODE_GRADE_BMINU    5
-#define SMMNODE_GRADE_CPLUS    6
-#define SMMNODE_GRADE_CZERO    7
-#define SMMNODE_GRADE_CMINU    8
-
-
-static char smmNodeName [MAX_NODEtype][MAX_CHARNAME] = {
+static char smmNodeName[MAX_NODETYPE][MAX_CHARNAME] = {
     "lecture",
     "restaurant",
     "laboratory",
@@ -43,7 +25,7 @@ static char smmNodeName [MAX_NODEtype][MAX_CHARNAME] = {
     "festival"
 };
 
-static char smmGradeName [MAX_GRADE][MAX_CHARNAME] = {
+static char smmGradeName[MAX_GRADE][MAX_CHARNAME] = {
     "A+",
     "A0",
     "A-",
@@ -53,23 +35,25 @@ static char smmGradeName [MAX_GRADE][MAX_CHARNAME] = {
     "C+",
     "C0",
     "C-"
-
 };
 
 
 
-
+//보드 정보 저장 (이 파일 안에서만 접근 가능)
 static char board_name[MAX_NODE][MAX_CHARNAME];
-static int board_type[MAX_NODE];
+static smmNode_e board_type[MAX_NODE];
 static int board_credit[MAX_NODE];
 static int board_energy[MAX_NODE];
-static int board_nr=0;
+static int board_nr = 0;
 
 
 //object generation
-void smmObj_genNode(char* name, int type, int credit, int energy)
+void smmObj_genNode(char* name, smmNode_e type, int credit, int energy)
 {
-    strcpy(&board_name[board_nr][0],name);
+    if (board_nr >= MAX_NODE)      //칸이 너무 많으면 더 저장하지 않음
+        return;
+
+    strcpy(board_name[board_nr], name);
     board_type[board_nr] = type;
     board_credit[board_nr] = credit;
     board_energy[board_nr] = energy;
@@ -82,10 +66,10 @@ void smmObj_genNode(char* name, int type, int credit, int energy)
 //member retrieving
 char* smmObj_getBoardName(int idx)
 {
-    return board_name[idx][0];
+    return board_name[idx];
 }
 
-int smmObj_getBoardType(int idx)
+smmNode_e smmObj_getBoardType(int idx)
 {
     return board_type[idx];
 }
@@ -101,16 +85,14 @@ int smmObj_getBoardEnergy(int idx)
 }
 
 
+
 //element to string
-char* smmObj_getNodeName(int type)
+char* smmObj_getNodeName(smmNode_e type)
 {
     return smmNodeName[type];
 }
 
-
-char* smmObj_getGradeName(int grade)
+char* smmObj_getGradeName(smmGrade_e grade)
 {
     return smmGradeName[grade];
 }
-
-
