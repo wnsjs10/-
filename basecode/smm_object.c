@@ -39,55 +39,61 @@ static char smmGradeName[MAX_GRADE][MAX_CHARNAME] = {
 
 
 
-//보드 정보 저장 (이 파일 안에서만 접근 가능)
-static char board_name[MAX_NODE][MAX_CHARNAME];
-static smmNode_e board_type[MAX_NODE];
-static int board_credit[MAX_NODE];
-static int board_energy[MAX_NODE];
-static int board_nr = 0;
+//1. 구조체 정의 : 보드 칸 하나의 정보 (이 파일 안에서만 사용)
+typedef struct smmObject {
+    char name[MAX_CHARNAME];    //칸 이름
+    smmNode_e type;             //칸 종류
+    int credit;                 //학점
+    int energy;                 //소요/보충 에너지
+} smmObject_t;
+
+//2. 구조체 배열로 보드 저장 (예전의 name[], type[], credit[], energy[] 배열 4개 → 구조체 배열 1개)
+static smmObject_t smm_node[MAX_NODE];
+static int smmObj_noNode = 0;
 
 
-//object generation
+
+//3. object generation
 void smmObj_genNode(char* name, smmNode_e type, int credit, int energy)
 {
-    if (board_nr >= MAX_NODE)      //칸이 너무 많으면 더 저장하지 않음
+    if (smmObj_noNode >= MAX_NODE)      //칸이 너무 많으면 더 저장하지 않음
         return;
 
-    strcpy(board_name[board_nr], name);
-    board_type[board_nr] = type;
-    board_credit[board_nr] = credit;
-    board_energy[board_nr] = energy;
+    strcpy(smm_node[smmObj_noNode].name, name);
+    smm_node[smmObj_noNode].type = type;
+    smm_node[smmObj_noNode].credit = credit;
+    smm_node[smmObj_noNode].energy = energy;
 
-    board_nr++;
+    smmObj_noNode++;
 }
 
 
 
 //member retrieving
-char* smmObj_getBoardName(int idx)
+char* smmObj_getNodeName(int node_nr)
 {
-    return board_name[idx];
+    return smm_node[node_nr].name;
 }
 
-smmNode_e smmObj_getBoardType(int idx)
+smmNode_e smmObj_getNodeType(int node_nr)
 {
-    return board_type[idx];
+    return smm_node[node_nr].type;
 }
 
-int smmObj_getBoardCredit(int idx)
+int smmObj_getNodeCredit(int node_nr)
 {
-    return board_credit[idx];
+    return smm_node[node_nr].credit;
 }
 
-int smmObj_getBoardEnergy(int idx)
+int smmObj_getNodeEnergy(int node_nr)
 {
-    return board_energy[idx];
+    return smm_node[node_nr].energy;
 }
 
 
 
 //element to string
-char* smmObj_getNodeName(smmNode_e type)
+char* smmObj_getTypeName(smmNode_e type)
 {
     return smmNodeName[type];
 }
