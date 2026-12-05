@@ -21,6 +21,23 @@ static int board_nr;
 static int food_nr;
 static int festival_nr;
 
+#define SMMNODE_TYPE_LECTURE    0
+#define SMMNODE_TYPE_RESTAURANT 1
+#define SMMNODE_TYPE_LABORATORY 2
+#define SMMNODE_TYPE_HOME       3
+#define SMMNODE_TYPE_EXPERIMENT 4
+#define SMMNODE_TYPE_FOODCHANCE 5
+#define SMMNODE_TYPE_FESTIVAL   6
+
+static char smmNodeName [MAX_NODEtype][MAX_CHARNAME] = {
+    "lecture",
+    "restaurant",
+    "laboratory",
+    "home",
+    "experiment",
+    "foodChance",
+    "festival"
+};
 
 
 //function prototypes
@@ -94,7 +111,7 @@ int main(int argc, const char * argv[]) {
     }
     
     printf("Reading board component......\n");
-    while (fscanf(fp, "%s %i %i %i", name, &type, %credit, &energy)) //read a node parameter set
+    while (4 == fscanf(fp, "%s %i %i %i", name, &type, %credit, &energy)) //read a node parameter set
     {
         //store the parameter set
         smmObj_genNode(name, type, credit, energy);
@@ -104,7 +121,7 @@ int main(int argc, const char * argv[]) {
     
     
 
-    #if 0 
+    #if 
     //2. food card config 
     if ((fp = fopen(FOODFILEPATH,"r")) == NULL)
     {
